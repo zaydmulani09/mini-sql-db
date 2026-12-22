@@ -6,14 +6,14 @@ A custom relational database engine built in Python from scratch. Supports table
 
 ## Features
 
-- **DDL support** — define tables with named columns via `CREATE TABLE`
-- **DML support** — append records with `INSERT INTO`, query with `SELECT *`
-- **WHERE filtering** — retrieve specific records using equality conditions
-- **File persistence** — database state is saved to and loaded from a JSON file automatically
-- **Atomic writes** — file saves use a write-then-rename strategy to prevent data corruption
-- **Interactive CLI** — REPL loop with readable ASCII table output
-- **Type coercion** — integer and float values are detected automatically; strings require no quoting
-- **Zero dependencies** — built entirely on the Python standard library
+- DDL support: define tables with named columns via `CREATE TABLE`
+- DML support: append records with `INSERT INTO`, query with `SELECT *`
+- WHERE filtering: retrieve specific records using equality conditions
+- File persistence: database state is saved to and loaded from a JSON file automatically
+- Atomic writes: file saves use a write-then-rename strategy to prevent data corruption
+- Interactive CLI: REPL loop with readable ASCII table output
+- Type coercion: integer and float values are detected automatically; strings require no quoting
+- Zero dependencies: built entirely on the Python standard library
 
 ---
 
@@ -175,11 +175,11 @@ sql> SELEKT * FROM users
 
 ## Known Limitations
 
-- `SELECT *` only — column projection (e.g. `SELECT name FROM ...`) is not yet supported
-- Single equality `WHERE` conditions only — `AND`, `OR`, and comparison operators (`>`, `<`) are not implemented
+- `SELECT *` only; column projection (e.g. `SELECT name FROM ...`) is not yet supported
+- Single equality `WHERE` conditions only; `AND`, `OR`, and comparison operators (`>`, `<`) are not implemented
 - No `UPDATE` or `DELETE` statements
 - No primary key enforcement or uniqueness constraints
-- Designed for single-process use — concurrent access is not supported
+- Designed for single-process use; concurrent access is not supported
 
 ---
 
@@ -187,10 +187,10 @@ sql> SELEKT * FROM users
 
 The layered architecture makes it straightforward to add features incrementally:
 
-- **New SQL commands** — add a new `_parse_*` function in `parser.py` and a corresponding method in `database.py`
-- **Column projections** — extend `Database.select()` to accept a column list and filter the output dicts
-- **WHERE operators** — update `_parse_select()` in `parser.py` to recognise `>`, `<`, `!=` and wire them into `Database._row_matches()`
-- **Alternative storage backends** — swap out `storage.py` for a SQLite or CSV implementation without touching any other module
+- New SQL commands: add a new `_parse_*` function in `parser.py` and a corresponding method in `database.py`
+- Column projections: extend `Database.select()` to accept a column list and filter the output dicts
+- WHERE operators: update `_parse_select()` in `parser.py` to recognise `>`, `<`, `!=` and wire them into `Database._row_matches()`
+- Alternative storage backends: swap out `storage.py` for a SQLite or CSV implementation without touching any other module
 
 ---
 
